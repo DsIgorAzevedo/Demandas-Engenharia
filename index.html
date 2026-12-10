@@ -59,9 +59,8 @@
                 <button onclick="switchTab('dashboard')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-white bg-brand shadow-inner flex items-center justify-between" data-tab="dashboard">
                     <div class="flex items-center space-x-2.5"><i class="fa-solid fa-chart-pie w-4 text-center"></i><span>Dashboard & Farol</span></div>
                 </button>
-                <button onclick="switchTab('lancar_acoes')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="lancar_acoes">
-                    <div class="flex items-center space-x-2.5"><i class="fa-solid fa-plus-circle text-accent w-4 text-center"></i><span>Lançar / Todas Ações</span></div>
-                    <span id="badge-lancar_acoes" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
+                <button onclick="handleNovaDemandaMenu()" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="nova_demanda">
+                    <div class="flex items-center space-x-2.5"><i class="fa-solid fa-plus-circle text-accent w-4 text-center"></i><span>Nova Demanda</span></div>
                 </button>
                 <button onclick="switchTab('demandas_dia')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="demandas_dia">
                     <div class="flex items-center space-x-2.5"><i class="fa-solid fa-calendar-day w-4 text-center"></i><span>Demandas do Dia</span></div>
@@ -141,7 +140,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="openModalItem('acoes_gerais')" class="bg-brand hover:bg-brand-dark text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 shadow transition">
-                            <i class="fa-solid fa-plus"></i><span>Lançar Nova Ação</span>
+                            <i class="fa-solid fa-plus"></i><span>Nova Demanda</span>
                         </button>
                         <div class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 font-medium flex items-center space-x-3">
                             <span><i class="fa-regular fa-calendar text-brand mr-1"></i> Data Base: <span id="currentDateDisplay"></span></span>
@@ -221,58 +220,12 @@
                 </div>
             </section>
 
-            <!-- NOVA ABA: LANÇAR / TODAS AS AÇÕES -->
-            <section id="tab-lancar_acoes" class="tab-content hidden space-y-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900">Lançamento & Repositório Geral de Ações</h2>
-                        <p class="text-xs text-slate-500">Cadastre ações aqui; elas serão roteadas automaticamente para "Demandas do Dia" ou "Ações da Semana" conforme o prazo.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-                        <div class="relative">
-                            <button onclick="toggleMultiFilterDropdown('acoes_gerais')" class="text-xs px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium flex items-center space-x-2">
-                                <i class="fa-solid fa-filter text-brand"></i>
-                                <span id="filter-label-acoes_gerais">Filtrar Status</span>
-                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                            </button>
-                            <div id="dropdown-filter-acoes_gerais" class="hidden absolute right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg p-3 z-20 space-y-2 text-xs">
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Em Andamento" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand" checked><span>Em Andamento</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Atrasado" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand" checked><span>Atrasado</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Vence Hoje" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand" checked><span>Vence Hoje</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Concluído" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand"><span>Concluído</span></label>
-                            </div>
-                        </div>
-                        <button onclick="deleteSelectedItems('acoes_gerais')" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold border border-red-200 flex items-center space-x-1 transition"><i class="fa-solid fa-trash-can"></i><span>Excluir Selecionados</span></button>
-                        <button onclick="openModalItem('acoes_gerais')" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
-                            <i class="fa-solid fa-plus"></i><span>Lançar Nova Ação</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead class="bg-slate-100 text-slate-600 uppercase font-semibold">
-                                <tr>
-                                    <th class="p-3 w-8 text-center"><input type="checkbox" onchange="toggleSelectAll('acoes_gerais', this)" class="rounded"></th>
-                                    <th class="p-3">Status / Prazo</th>
-                                    <th class="p-3">Sistema / Descrição</th>
-                                    <th class="p-3">Categoria</th>
-                                    <th class="p-3">Anexos</th>
-                                    <th class="p-3 text-center">Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tableAcoesGerais" class="divide-y divide-slate-200"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. DEMANDAS DO DIA (APENAS VISUALIZAÇÃO, FILTRO E BAIXA) -->
+            <!-- 3. DEMANDAS DO DIA (APENAS VISUALIZAÇÃO, FILTRO E BAIXA - VENCIDAS OU VENCEM HOJE) -->
             <section id="tab-demandas_dia" class="tab-content hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
                     <div>
                         <h2 class="text-xl font-bold text-slate-900">Demandas para Executar no Dia</h2>
-                        <p class="text-xs text-slate-500">Visualização automática de tarefas atrasadas ou com vencimento hoje.</p>
+                        <p class="text-xs text-slate-500">Contém apenas demandas vencidas ou com prazo para o dia corrente.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                         <div class="relative">
@@ -307,12 +260,12 @@
                 </div>
             </section>
 
-            <!-- 4. AÇÕES DA SEMANA (APENAS VISUALIZAÇÃO, FILTRO E BAIXA) -->
+            <!-- 4. AÇÕES DA SEMANA (APENAS VISUALIZAÇÃO, FILTRO E BAIXA - MAPEADAS NA SEMANA, NÃO VENCIDAS E NÃO DE HOJE) -->
             <section id="tab-acoes_semana" class="tab-content hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
                     <div>
                         <h2 class="text-xl font-bold text-slate-900">Ações para a Semana Corrente</h2>
-                        <p class="text-xs text-slate-500">Visualização automática de demandas previstas para a semana corrente (Domingo a Sábado) ou pendentes anteriores.</p>
+                        <p class="text-xs text-slate-500">Contém apenas demandas da semana ainda não vencidas e com prazo posterior ao dia corrente. Ao atingir o dia corrente, migram automaticamente para Demandas do Dia.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                         <div class="relative">
@@ -323,8 +276,6 @@
                             </button>
                             <div id="dropdown-filter-acoes_semana" class="hidden absolute right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg p-3 z-20 space-y-2 text-xs">
                                 <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Em Andamento" onchange="renderGenericTable('acoes_semana')" class="rounded text-brand" checked><span>Em Andamento</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Atrasado" onchange="renderGenericTable('acoes_semana')" class="rounded text-brand" checked><span>Atrasado</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Vence Hoje" onchange="renderGenericTable('acoes_semana')" class="rounded text-brand" checked><span>Vence Hoje</span></label>
                                 <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Concluído" onchange="renderGenericTable('acoes_semana')" class="rounded text-brand"><span>Concluído</span></label>
                             </div>
                         </div>
@@ -913,12 +864,10 @@
             supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
-        // Sistemas Produtivos (para Projetos/MoC/Melhorias)
         const PRODUCTION_SYSTEMS = [
             "TLCD PICO", "TCLD VGR 1", "TCLD VGR 2", "PÁTIO TFA", "TFA 1", "TFA 2", "TFA 3", "DRENAGEM FORÇADA", "ASPERSÃO"
         ];
 
-        // Sistemas Produtivos incluindo GERAL para Lançamento de Ações
         const ACTION_SYSTEMS = [
             "GERAL", ...PRODUCTION_SYSTEMS
         ];
@@ -927,7 +876,6 @@
             "Automação", "Correntes", "Elétrica", "Engenharia", "Mecânica", "Operação", "PCM"
         ];
 
-        // Novas Categorias Solicitadas
         const CATEGORIES_LIST = [
             "Segurança",
             "Confiabilidade",
@@ -1031,8 +979,8 @@
             acoes_gerais: [],
             projects: [],
             moc: [],
-            demandas_dia: [], // mantido para retrocompatibilidade com backups antigos
-            acoes_semana: [], // mantido para retrocompatibilidade com backups antigos
+            demandas_dia: [],
+            acoes_semana: [],
             cpia: [],
             analise_falha: [],
             documentacao: [],
@@ -1059,7 +1007,6 @@
             refreshAllViews();
         });
 
-        // Migra itens antigos que estavam diretamente em demandas_dia ou acoes_semana para acoes_gerais
         function migrateLegacyActions() {
             if (!appData.acoes_gerais) appData.acoes_gerais = [];
             if (appData.demandas_dia && appData.demandas_dia.length > 0) {
@@ -1138,6 +1085,10 @@
             }
         }
 
+        function handleNovaDemandaMenu() {
+            openModalItem('acoes_gerais');
+        }
+
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.tab-btn').forEach(el => {
@@ -1145,7 +1096,9 @@
                 el.classList.add('text-brand-light', 'hover:bg-white/10');
             });
 
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const targetSection = document.getElementById(`tab-${tabId}`);
+            if (targetSection) targetSection.classList.remove('hidden');
+
             const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
             if (activeBtn) {
                 activeBtn.classList.add('bg-brand', 'text-white', 'shadow-inner');
@@ -1235,7 +1188,7 @@
             return 'Em Andamento';
         }
 
-        // Roteamento dinâmico para "Demandas do Dia" (vencidas ou vencem hoje)
+        // Demandas do Dia: APENAS vencidas (prazo < hoje) ou do dia corrente (prazo === hoje)
         function getVirtualDailyDemands() {
             const today = new Date();
             today.setHours(0,0,0,0);
@@ -1249,7 +1202,7 @@
                         if (item.prazo) {
                             const itemDate = parseDateISO(item.prazo);
                             itemDate.setHours(0,0,0,0);
-                            if (itemDate <= today) {
+                            if (itemDate.getTime() <= today.getTime()) {
                                 virtualList.push({ ...item, _originalMod: mod, _originalIdx: idx });
                             }
                         }
@@ -1259,16 +1212,15 @@
             return virtualList;
         }
 
-        // Roteamento dinâmico para "Ações da Semana" (prazo até o sábado da semana corrente, incluindo atrasadas)
+        // Ações da Semana: APENAS demandas da semana corrente que ainda NÃO estão vencidas e NÃO vencem hoje (hoje < prazo <= sábado)
         function getVirtualWeeklyDemands() {
             const today = new Date();
             today.setHours(0,0,0,0);
             
-            // Fim da semana corrente (Sábado às 23:59:59)
             const endOfWeek = new Date(today);
             const daysUntilSaturday = 6 - today.getDay();
             endOfWeek.setDate(today.getDate() + daysUntilSaturday);
-            endOfWeek.setHours(23,59,59,999);
+            endOfWeek.setHours(0,0,0,0);
 
             let virtualList = [];
             const modulesToCheck = ['acoes_gerais', 'cpia', 'analise_falha', 'documentacao', 'melhorias'];
@@ -1279,7 +1231,7 @@
                         if (item.prazo) {
                             const itemDate = parseDateISO(item.prazo);
                             itemDate.setHours(0,0,0,0);
-                            if (itemDate <= endOfWeek) {
+                            if (itemDate.getTime() > today.getTime() && itemDate.getTime() <= endOfWeek.getTime()) {
                                 virtualList.push({ ...item, _originalMod: mod, _originalIdx: idx });
                             }
                         }
@@ -1291,7 +1243,7 @@
 
         function getModuleDisplayName(mod) {
             const names = {
-                'acoes_gerais': 'Lançamento Geral',
+                'acoes_gerais': 'Nova Demanda',
                 'cpia': 'Ações CPIA',
                 'analise_falha': 'Análise de Falha',
                 'documentacao': 'Documentação',
@@ -1331,7 +1283,6 @@
             renderDashboard();
             renderProjects();
             renderMocs();
-            renderGenericTable('acoes_gerais');
             renderGenericTable('demandas_dia');
             renderGenericTable('acoes_semana');
             renderGenericTable('cpia');
@@ -1355,7 +1306,6 @@
             const mocOpen = appData.moc ? appData.moc.filter(m => calculateAutomaticStatus(m.schedule, m.status) !== 'Concluído').length : 0;
             document.getElementById('badge-moc').innerText = mocOpen;
 
-            document.getElementById('badge-lancar_acoes').innerText = countOpen(appData.acoes_gerais);
             document.getElementById('badge-demandas_dia').innerText = getVirtualDailyDemands().filter(i => calculateAutomaticStatus(i.prazo, i.status) !== 'Concluído').length;
             document.getElementById('badge-acoes_semana').innerText = getVirtualWeeklyDemands().filter(i => calculateAutomaticStatus(i.prazo, i.status) !== 'Concluído').length;
             document.getElementById('badge-cpia').innerText = countOpen(appData.cpia);
@@ -1929,7 +1879,6 @@
         // --- TABELAS GENÉRICAS ---
         function renderGenericTable(mod) {
             const tbody = document.getElementById({
-                'acoes_gerais': 'tableAcoesGerais',
                 'demandas_dia': 'tableDemandasDia',
                 'acoes_semana': 'tableAcoesSemana',
                 'cpia': 'tableCpia',
@@ -1978,7 +1927,6 @@
                 const currentAutoStatus = calculateAutomaticStatus(item.prazo, item.status);
                 const isDone = currentAutoStatus === 'Concluído';
 
-                // Visualização exclusiva (Visualizar, Filtrar e Baixar) para Demandas do Dia e Ações da Semana
                 if (mod === 'demandas_dia' || mod === 'acoes_semana') {
                     return `
                         <tr class="hover:bg-slate-50 transition ${isDone ? 'opacity-60 bg-slate-50/50' : ''}">
@@ -1997,27 +1945,6 @@
                                     <i class="fa-solid ${isDone ? 'fa-rotate-left' : 'fa-check'}"></i>
                                     <span>${isDone ? 'Reabrir' : 'Baixar'}</span>
                                 </button>
-                            </td>
-                        </tr>
-                    `;
-                }
-
-                // Tabela de Lançamento Geral
-                if (mod === 'acoes_gerais') {
-                    return `
-                        <tr class="hover:bg-slate-50 transition ${isDone ? 'opacity-60' : ''}">
-                            <td class="p-3 text-center"><input type="checkbox" class="row-select-${mod} rounded" value="${origIdx}" data-mod="${origMod}"></td>
-                            <td class="p-3">${getStatusBadge(item.prazo, item.status)}</td>
-                            <td class="p-3">
-                                <span class="bg-brand-light text-brand font-bold px-2 py-0.5 rounded text-[10px] uppercase inline-block mb-1">${item.sistema || 'GERAL'}</span>
-                                <span class="text-slate-800 block ${isDone ? 'line-through text-slate-500' : ''}">${item.descricao}</span>
-                            </td>
-                            <td class="p-3"><span class="bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium">${item.categoria || 'Geral'}</span></td>
-                            <td class="p-3">${renderAttachmentsCell(item.anexos)}</td>
-                            <td class="p-3 text-center space-x-2">
-                                <button onclick="toggleItemDone('${origMod}', ${origIdx})" class="p-1.5 bg-emerald-50 text-emerald-600 rounded hover:bg-emerald-100" title="Dar Baixa / Concluir"><i class="fa-solid fa-check"></i></button>
-                                <button onclick="openModalItem('${origMod}', ${origIdx})" class="p-1.5 bg-slate-100 text-slate-600 rounded hover:bg-slate-200" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                                <button onclick="deleteItem('${origMod}', ${origIdx})" class="p-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100" title="Excluir"><i class="fa-solid fa-trash"></i></button>
                             </td>
                         </tr>
                     `;
@@ -2332,7 +2259,7 @@
                 if (mod === 'melhorias') {
                     document.getElementById('extraDataSol').value = todayISO;
                 }
-                document.getElementById('modalTitle').innerText = mod === 'acoes_gerais' ? 'Lançar Nova Ação' : 'Cadastrar Novo Item';
+                document.getElementById('modalTitle').innerText = mod === 'acoes_gerais' ? 'Nova Demanda' : 'Cadastrar Novo Item';
             }
         }
 
@@ -2385,6 +2312,25 @@
 
             closeModal();
             refreshAllViews();
+
+            // Se veio de Nova Demanda, direciona automaticamente para a aba correspondente ao prazo
+            if (mod === 'acoes_gerais') {
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                const target = parseDateISO(prazoVal);
+                target.setHours(0,0,0,0);
+
+                if (target.getTime() <= today.getTime()) {
+                    switchTab('demandas_dia');
+                } else {
+                    const endOfWeek = new Date(today);
+                    endOfWeek.setDate(today.getDate() + (6 - today.getDay()));
+                    endOfWeek.setHours(0,0,0,0);
+                    if (target.getTime() <= endOfWeek.getTime()) {
+                        switchTab('acoes_semana');
+                    }
+                }
+            }
         }
 
         // --- MÓDULO DE ANOTAÇÕES GERAIS ---
@@ -2687,12 +2633,6 @@
                     sleepItem.status = calculateAutomaticStatus(sleepItem.prazo, 'Em Andamento');
                 }
             }
-        }
-
-        function removeSleepActionItem(sleepIdx, acIdx) {
-            appData.tiram_sono[sleepIdx].acoes.splice(acIdx, 1);
-            checkAndUpdateSleeplessMainStatus(appData.tiram_sono[sleepIdx]);
-            refreshAllViews();
         }
 
         function renderGlossary() {
