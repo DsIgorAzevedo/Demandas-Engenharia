@@ -59,13 +59,9 @@
                 <button onclick="switchTab('dashboard')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-white bg-brand shadow-inner flex items-center justify-between" data-tab="dashboard">
                     <div class="flex items-center space-x-2.5"><i class="fa-solid fa-chart-pie w-4 text-center"></i><span>Dashboard & Farol</span></div>
                 </button>
-                <button onclick="switchTab('projetos')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="projetos">
-                    <div class="flex items-center space-x-2.5"><i class="fa-solid fa-diagram-project w-4 text-center"></i><span>Gestão de Projetos</span></div>
-                    <span id="badge-projetos" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
-                </button>
-                <button onclick="switchTab('moc')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="moc">
-                    <div class="flex items-center space-x-2.5"><i class="fa-solid fa-code-branch w-4 text-center"></i><span>Gestão de MoC</span></div>
-                    <span id="badge-moc" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
+                <button onclick="switchTab('lancar_acoes')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="lancar_acoes">
+                    <div class="flex items-center space-x-2.5"><i class="fa-solid fa-plus-circle text-accent w-4 text-center"></i><span>Lançar / Todas Ações</span></div>
+                    <span id="badge-lancar_acoes" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
                 </button>
                 <button onclick="switchTab('demandas_dia')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="demandas_dia">
                     <div class="flex items-center space-x-2.5"><i class="fa-solid fa-calendar-day w-4 text-center"></i><span>Demandas do Dia</span></div>
@@ -74,6 +70,14 @@
                 <button onclick="switchTab('acoes_semana')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="acoes_semana">
                     <div class="flex items-center space-x-2.5"><i class="fa-solid fa-calendar-week w-4 text-center"></i><span>Ações da Semana</span></div>
                     <span id="badge-acoes_semana" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
+                </button>
+                <button onclick="switchTab('projetos')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="projetos">
+                    <div class="flex items-center space-x-2.5"><i class="fa-solid fa-diagram-project w-4 text-center"></i><span>Gestão de Projetos</span></div>
+                    <span id="badge-projetos" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
+                </button>
+                <button onclick="switchTab('moc')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="moc">
+                    <div class="flex items-center space-x-2.5"><i class="fa-solid fa-code-branch w-4 text-center"></i><span>Gestão de MoC</span></div>
+                    <span id="badge-moc" class="bg-white/20 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
                 </button>
                 <button onclick="switchTab('cpia')" class="tab-btn w-full px-3 py-2.5 rounded-lg font-medium transition text-brand-light hover:bg-white/10 flex items-center justify-between" data-tab="cpia">
                     <div class="flex items-center space-x-2.5"><i class="fa-solid fa-clipboard-check w-4 text-center"></i><span>Ações CPIA</span></div>
@@ -135,10 +139,15 @@
                         </h2>
                         <p class="text-xs text-slate-500">Visão consolidada de todas as frentes, prazos e status operacionais.</p>
                     </div>
-                    <div class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 font-medium flex items-center space-x-3">
-                        <span><i class="fa-regular fa-calendar text-brand mr-1"></i> Data Base: <span id="currentDateDisplay"></span></span>
-                        <span><i class="fa-regular fa-clock text-brand mr-1"></i> Sincronização: <span id="syncTimeDisplay">--:--:--</span></span>
-                        <span id="syncStatus" class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold"><i class="fa-solid fa-cloud"></i> Conectado</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openModalItem('acoes_gerais')" class="bg-brand hover:bg-brand-dark text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 shadow transition">
+                            <i class="fa-solid fa-plus"></i><span>Lançar Nova Ação</span>
+                        </button>
+                        <div class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 font-medium flex items-center space-x-3">
+                            <span><i class="fa-regular fa-calendar text-brand mr-1"></i> Data Base: <span id="currentDateDisplay"></span></span>
+                            <span><i class="fa-regular fa-clock text-brand mr-1"></i> Sincronização: <span id="syncTimeDisplay">--:--:--</span></span>
+                            <span id="syncStatus" class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold"><i class="fa-solid fa-cloud"></i> Conectado</span>
+                        </div>
                     </div>
                 </div>
 
@@ -212,59 +221,30 @@
                 </div>
             </section>
 
-            <!-- 2. GESTÃO DE PROJETOS -->
-            <section id="tab-projetos" class="tab-content hidden space-y-6">
-                <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900">Gestão de Projetos de Investimento & Capex</h2>
-                        <p class="text-xs text-slate-500">Controle completo de escopo, cronograma, Curva S e documentação técnica.</p>
-                    </div>
-                    <button onclick="openModalProject()" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
-                        <i class="fa-solid fa-plus"></i><span>Novo Projeto</span>
-                    </button>
-                </div>
-                <div class="grid grid-cols-1 gap-6" id="projectsContainer"></div>
-            </section>
-
-            <!-- 2.1 GESTÃO DE MOC (Novo Espelho de Projetos) -->
-            <section id="tab-moc" class="tab-content hidden space-y-6">
-                <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900">Gestão de MoC (Management of Change)</h2>
-                        <p class="text-xs text-slate-500">Controle de gestão de mudanças, prazos, ações (Curva S) e documentação.</p>
-                    </div>
-                    <button onclick="openModalMoc()" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
-                        <i class="fa-solid fa-plus"></i><span>Novo MoC</span>
-                    </button>
-                </div>
-                <div class="grid grid-cols-1 gap-6" id="mocContainer"></div>
-            </section>
-
-            <!-- 3. DEMANDAS DO DIA -->
-            <section id="tab-demandas_dia" class="tab-content hidden space-y-6">
+            <!-- NOVA ABA: LANÇAR / TODAS AS AÇÕES -->
+            <section id="tab-lancar_acoes" class="tab-content hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900">Demandas para Executar no Dia</h2>
-                        <p class="text-xs text-slate-500">Inclui automaticamente tarefas vencidas ou com vencimento no dia corrente.</p>
+                        <h2 class="text-xl font-bold text-slate-900">Lançamento & Repositório Geral de Ações</h2>
+                        <p class="text-xs text-slate-500">Cadastre ações aqui; elas serão roteadas automaticamente para "Demandas do Dia" ou "Ações da Semana" conforme o prazo.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-                        <!-- Filtro Múltiplo de Status -->
                         <div class="relative">
-                            <button onclick="toggleMultiFilterDropdown('demandas_dia')" class="text-xs px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium flex items-center space-x-2">
+                            <button onclick="toggleMultiFilterDropdown('acoes_gerais')" class="text-xs px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium flex items-center space-x-2">
                                 <i class="fa-solid fa-filter text-brand"></i>
-                                <span id="filter-label-demandas_dia">Filtrar Status</span>
+                                <span id="filter-label-acoes_gerais">Filtrar Status</span>
                                 <i class="fa-solid fa-chevron-down text-[10px]"></i>
                             </button>
-                            <div id="dropdown-filter-demandas_dia" class="hidden absolute right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg p-3 z-20 space-y-2 text-xs">
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Em Andamento" onchange="renderGenericTable('demandas_dia')" class="rounded text-brand" checked><span>Em Andamento</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Atrasado" onchange="renderGenericTable('demandas_dia')" class="rounded text-brand" checked><span>Atrasado</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Vence Hoje" onchange="renderGenericTable('demandas_dia')" class="rounded text-brand" checked><span>Vence Hoje</span></label>
-                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Concluído" onchange="renderGenericTable('demandas_dia')" class="rounded text-brand"><span>Concluído</span></label>
+                            <div id="dropdown-filter-acoes_gerais" class="hidden absolute right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg p-3 z-20 space-y-2 text-xs">
+                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Em Andamento" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand" checked><span>Em Andamento</span></label>
+                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Atrasado" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand" checked><span>Atrasado</span></label>
+                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Vence Hoje" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand" checked><span>Vence Hoje</span></label>
+                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Concluído" onchange="renderGenericTable('acoes_gerais')" class="rounded text-brand"><span>Concluído</span></label>
                             </div>
                         </div>
-                        <button onclick="deleteSelectedItems('demandas_dia')" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold border border-red-200 flex items-center space-x-1 transition"><i class="fa-solid fa-trash-can"></i><span>Excluir Selecionados</span></button>
-                        <button onclick="openModalItem('demandas_dia')" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
-                            <i class="fa-solid fa-plus"></i><span>Nova Demanda</span>
+                        <button onclick="deleteSelectedItems('acoes_gerais')" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold border border-red-200 flex items-center space-x-1 transition"><i class="fa-solid fa-trash-can"></i><span>Excluir Selecionados</span></button>
+                        <button onclick="openModalItem('acoes_gerais')" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
+                            <i class="fa-solid fa-plus"></i><span>Lançar Nova Ação</span>
                         </button>
                     </div>
                 </div>
@@ -273,12 +253,52 @@
                         <table class="w-full text-left border-collapse text-xs">
                             <thead class="bg-slate-100 text-slate-600 uppercase font-semibold">
                                 <tr>
-                                    <th class="p-3 w-8 text-center"><input type="checkbox" onchange="toggleSelectAll('demandas_dia', this)" class="rounded"></th>
+                                    <th class="p-3 w-8 text-center"><input type="checkbox" onchange="toggleSelectAll('acoes_gerais', this)" class="rounded"></th>
                                     <th class="p-3">Status / Prazo</th>
-                                    <th class="p-3">Descrição</th>
+                                    <th class="p-3">Sistema / Descrição</th>
                                     <th class="p-3">Categoria</th>
                                     <th class="p-3">Anexos</th>
                                     <th class="p-3 text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableAcoesGerais" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. DEMANDAS DO DIA (APENAS VISUALIZAÇÃO, FILTRO E BAIXA) -->
+            <section id="tab-demandas_dia" class="tab-content hidden space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Demandas para Executar no Dia</h2>
+                        <p class="text-xs text-slate-500">Visualização automática de tarefas atrasadas ou com vencimento hoje.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                        <div class="relative">
+                            <button onclick="toggleMultiFilterDropdown('demandas_dia')" class="text-xs px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium flex items-center space-x-2">
+                                <i class="fa-solid fa-filter text-brand"></i>
+                                <span id="filter-label-demandas_dia">Filtrar Status</span>
+                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
+                            <div id="dropdown-filter-demandas_dia" class="hidden absolute right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg p-3 z-20 space-y-2 text-xs">
+                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Atrasado" onchange="renderGenericTable('demandas_dia')" class="rounded text-brand" checked><span>Atrasado</span></label>
+                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Vence Hoje" onchange="renderGenericTable('demandas_dia')" class="rounded text-brand" checked><span>Vence Hoje</span></label>
+                                <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Concluído" onchange="renderGenericTable('demandas_dia')" class="rounded text-brand"><span>Concluído</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-slate-100 text-slate-600 uppercase font-semibold">
+                                <tr>
+                                    <th class="p-3">Status / Prazo / Origem</th>
+                                    <th class="p-3">Sistema / Descrição</th>
+                                    <th class="p-3">Categoria</th>
+                                    <th class="p-3">Anexos</th>
+                                    <th class="p-3 text-center">Baixar Ação</th>
                                 </tr>
                             </thead>
                             <tbody id="tableDemandasDia" class="divide-y divide-slate-200"></tbody>
@@ -287,12 +307,12 @@
                 </div>
             </section>
 
-            <!-- 4. AÇÕES DA SEMANA -->
+            <!-- 4. AÇÕES DA SEMANA (APENAS VISUALIZAÇÃO, FILTRO E BAIXA) -->
             <section id="tab-acoes_semana" class="tab-content hidden space-y-6">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
                     <div>
                         <h2 class="text-xl font-bold text-slate-900">Ações para a Semana Corrente</h2>
-                        <p class="text-xs text-slate-500">Planejamento tático de médio prazo da semana operacional.</p>
+                        <p class="text-xs text-slate-500">Visualização automática de demandas previstas para a semana corrente (Domingo a Sábado) ou pendentes anteriores.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                         <div class="relative">
@@ -308,10 +328,6 @@
                                 <label class="flex items-center space-x-2 font-medium"><input type="checkbox" value="Concluído" onchange="renderGenericTable('acoes_semana')" class="rounded text-brand"><span>Concluído</span></label>
                             </div>
                         </div>
-                        <button onclick="deleteSelectedItems('acoes_semana')" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold border border-red-200 flex items-center space-x-1 transition"><i class="fa-solid fa-trash-can"></i><span>Excluir Selecionados</span></button>
-                        <button onclick="openModalItem('acoes_semana')" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
-                            <i class="fa-solid fa-plus"></i><span>Nova Ação</span>
-                        </button>
                     </div>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -319,18 +335,45 @@
                         <table class="w-full text-left border-collapse text-xs">
                             <thead class="bg-slate-100 text-slate-600 uppercase font-semibold">
                                 <tr>
-                                    <th class="p-3 w-8 text-center"><input type="checkbox" onchange="toggleSelectAll('acoes_semana', this)" class="rounded"></th>
-                                    <th class="p-3">Status / Prazo</th>
-                                    <th class="p-3">Descrição</th>
+                                    <th class="p-3">Status / Prazo / Origem</th>
+                                    <th class="p-3">Sistema / Descrição</th>
                                     <th class="p-3">Categoria</th>
                                     <th class="p-3">Anexos</th>
-                                    <th class="p-3 text-center">Ações</th>
+                                    <th class="p-3 text-center">Baixar Ação</th>
                                 </tr>
                             </thead>
                             <tbody id="tableAcoesSemana" class="divide-y divide-slate-200"></tbody>
                         </table>
                     </div>
                 </div>
+            </section>
+
+            <!-- 2. GESTÃO DE PROJETOS -->
+            <section id="tab-projetos" class="tab-content hidden space-y-6">
+                <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Gestão de Projetos de Investimento & Capex</h2>
+                        <p class="text-xs text-slate-500">Controle completo de escopo, cronograma, Curva S e documentação técnica.</p>
+                    </div>
+                    <button onclick="openModalProject()" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
+                        <i class="fa-solid fa-plus"></i><span>Novo Projeto</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 gap-6" id="projectsContainer"></div>
+            </section>
+
+            <!-- 2.1 GESTÃO DE MOC -->
+            <section id="tab-moc" class="tab-content hidden space-y-6">
+                <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Gestão de MoC (Management of Change)</h2>
+                        <p class="text-xs text-slate-500">Controle de gestão de mudanças, prazos, ações (Curva S) e documentação.</p>
+                    </div>
+                    <button onclick="openModalMoc()" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 shadow transition">
+                        <i class="fa-solid fa-plus"></i><span>Novo MoC</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 gap-6" id="mocContainer"></div>
             </section>
 
             <!-- 5. AÇÕES CPIA -->
@@ -368,7 +411,7 @@
                                     <th class="p-3 w-8 text-center"><input type="checkbox" onchange="toggleSelectAll('cpia', this)" class="rounded"></th>
                                     <th class="p-3">ID Ação</th>
                                     <th class="p-3">Status / Prazo</th>
-                                    <th class="p-3">Descrição</th>
+                                    <th class="p-3">Sistema / Descrição</th>
                                     <th class="p-3">Anexos</th>
                                     <th class="p-3 text-center">Ações</th>
                                 </tr>
@@ -414,7 +457,7 @@
                                     <th class="p-3 w-8 text-center"><input type="checkbox" onchange="toggleSelectAll('analise_falha', this)" class="rounded"></th>
                                     <th class="p-3">Ref. AF</th>
                                     <th class="p-3">Status / Prazo</th>
-                                    <th class="p-3">Descrição da Ação</th>
+                                    <th class="p-3">Sistema / Descrição</th>
                                     <th class="p-3">Anexos</th>
                                     <th class="p-3 text-center">Ações</th>
                                 </tr>
@@ -460,7 +503,7 @@
                                     <th class="p-3 w-8 text-center"><input type="checkbox" onchange="toggleSelectAll('documentacao', this)" class="rounded"></th>
                                     <th class="p-3">Ação / Tipo</th>
                                     <th class="p-3">Status / Prazo</th>
-                                    <th class="p-3">Descrição / Origem</th>
+                                    <th class="p-3">Sistema / Descrição / Origem</th>
                                     <th class="p-3">Anexos</th>
                                     <th class="p-3 text-center">Ações</th>
                                 </tr>
@@ -554,7 +597,6 @@
                             <p class="text-xs text-slate-500">Definições técnicas (em ordem alfabética).</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-                            <!-- Filtro por Categoria do Glossário -->
                             <div class="w-full sm:w-56">
                                 <select id="glossaryCategoryFilter" onchange="filterGlossary()" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand font-medium bg-white">
                                     <option value="">Todas as Categorias</option>
@@ -871,26 +913,32 @@
             supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
+        // Sistemas Produtivos (para Projetos/MoC/Melhorias)
         const PRODUCTION_SYSTEMS = [
             "TLCD PICO", "TCLD VGR 1", "TCLD VGR 2", "PÁTIO TFA", "TFA 1", "TFA 2", "TFA 3", "DRENAGEM FORÇADA", "ASPERSÃO"
+        ];
+
+        // Sistemas Produtivos incluindo GERAL para Lançamento de Ações
+        const ACTION_SYSTEMS = [
+            "GERAL", ...PRODUCTION_SYSTEMS
         ];
 
         const TEAMS_LIST = [
             "Automação", "Correntes", "Elétrica", "Engenharia", "Mecânica", "Operação", "PCM"
         ];
 
+        // Novas Categorias Solicitadas
         const CATEGORIES_LIST = [
-            "Segurança & RAC",
-            "Confiabilidade & Disponibilidade",
-            "Processo & Logística",
-            "Manutenção & Corretiva",
-            "Projetos & Melhoria Contínua",
-            "Documentação & POP",
-            "Gestão & Planejamento",
+            "Segurança",
+            "Confiabilidade",
+            "Estruturante (Manutenção)",
+            "Estruturante (Operação)",
+            "Rotina",
+            "Projetos & Melhoria Continua",
+            "Documentação",
             "Geral"
         ];
 
-        // GLOSSÁRIO TÉCNICO (resumido p/ layout não quebrar, mas com todos os itens mapeados antes)
         const GLOSSARY_DATA = [
             { term: "Acidente", category: "Segurança", desc: "Evento não planejado que gera danos a pessoas, equipamentos ou meio ambiente." },
             { term: "Acoplamento", category: "Elementos de Máquinas", desc: "Dispositivo utilizado para conectar dois eixos." },
@@ -980,10 +1028,11 @@
         ];
 
         let appData = {
+            acoes_gerais: [],
             projects: [],
             moc: [],
-            demandas_dia: [],
-            acoes_semana: [],
+            demandas_dia: [], // mantido para retrocompatibilidade com backups antigos
+            acoes_semana: [], // mantido para retrocompatibilidade com backups antigos
             cpia: [],
             analise_falha: [],
             documentacao: [],
@@ -1002,12 +1051,26 @@
 
         window.addEventListener('DOMContentLoaded', async () => {
             await loadFromSupabase();
+            migrateLegacyActions();
             populateSelects();
             populateGlossaryCategories();
             setDateDisplay();
             renderGlossary();
             refreshAllViews();
         });
+
+        // Migra itens antigos que estavam diretamente em demandas_dia ou acoes_semana para acoes_gerais
+        function migrateLegacyActions() {
+            if (!appData.acoes_gerais) appData.acoes_gerais = [];
+            if (appData.demandas_dia && appData.demandas_dia.length > 0) {
+                appData.acoes_gerais.push(...appData.demandas_dia);
+                appData.demandas_dia = [];
+            }
+            if (appData.acoes_semana && appData.acoes_semana.length > 0) {
+                appData.acoes_gerais.push(...appData.acoes_semana);
+                appData.acoes_semana = [];
+            }
+        }
 
         function populateGlossaryCategories() {
             const selectEl = document.getElementById('glossaryCategoryFilter');
@@ -1172,27 +1235,18 @@
             return 'Em Andamento';
         }
 
-        // Nova lógica não destrutiva que consolida virtualmente as demandas diárias
+        // Roteamento dinâmico para "Demandas do Dia" (vencidas ou vencem hoje)
         function getVirtualDailyDemands() {
             const today = new Date();
             today.setHours(0,0,0,0);
             let virtualList = [];
-            
-            // Itens cadastrados manualmente no painel de Demandas do Dia
-            if (appData.demandas_dia) {
-                appData.demandas_dia.forEach((item, idx) => {
-                    virtualList.push({ ...item, _originalMod: 'demandas_dia', _originalIdx: idx });
-                });
-            }
 
-            // Mapeando itens pendentes dos outros módulos
-            const modulesToCheck = ['acoes_semana', 'cpia', 'analise_falha', 'documentacao', 'melhorias'];
+            const modulesToCheck = ['acoes_gerais', 'cpia', 'analise_falha', 'documentacao', 'melhorias'];
             modulesToCheck.forEach(mod => {
                 const list = appData[mod];
                 if (list) {
                     list.forEach((item, idx) => {
-                        const st = calculateAutomaticStatus(item.prazo, item.status);
-                        if (st !== 'Concluído' && item.prazo) {
+                        if (item.prazo) {
                             const itemDate = parseDateISO(item.prazo);
                             itemDate.setHours(0,0,0,0);
                             if (itemDate <= today) {
@@ -1202,8 +1256,48 @@
                     });
                 }
             });
-            
             return virtualList;
+        }
+
+        // Roteamento dinâmico para "Ações da Semana" (prazo até o sábado da semana corrente, incluindo atrasadas)
+        function getVirtualWeeklyDemands() {
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            
+            // Fim da semana corrente (Sábado às 23:59:59)
+            const endOfWeek = new Date(today);
+            const daysUntilSaturday = 6 - today.getDay();
+            endOfWeek.setDate(today.getDate() + daysUntilSaturday);
+            endOfWeek.setHours(23,59,59,999);
+
+            let virtualList = [];
+            const modulesToCheck = ['acoes_gerais', 'cpia', 'analise_falha', 'documentacao', 'melhorias'];
+            modulesToCheck.forEach(mod => {
+                const list = appData[mod];
+                if (list) {
+                    list.forEach((item, idx) => {
+                        if (item.prazo) {
+                            const itemDate = parseDateISO(item.prazo);
+                            itemDate.setHours(0,0,0,0);
+                            if (itemDate <= endOfWeek) {
+                                virtualList.push({ ...item, _originalMod: mod, _originalIdx: idx });
+                            }
+                        }
+                    });
+                }
+            });
+            return virtualList;
+        }
+
+        function getModuleDisplayName(mod) {
+            const names = {
+                'acoes_gerais': 'Lançamento Geral',
+                'cpia': 'Ações CPIA',
+                'analise_falha': 'Análise de Falha',
+                'documentacao': 'Documentação',
+                'melhorias': 'Melhorias Operacionais'
+            };
+            return names[mod] || mod;
         }
 
         function getStatusBadge(prazoStr, status) {
@@ -1227,7 +1321,7 @@
             } else if (diffDays === 0) {
                 return `<span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-full text-xs flex items-center space-x-1 w-fit"><i class="fa-solid fa-clock"></i><span>Vence Hoje</span></span>`;
             } else {
-                return `<span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-full text-xs flex items-center space-x-1 w-fit"><i class="fa-regular fa-calendar"></i><span>Faltam ${diffDays}d</span></span>`;
+                return `<span class="bg-blue-100 text-blue-800 font-bold px-2.5 py-1 rounded-full text-xs flex items-center space-x-1 w-fit"><i class="fa-regular fa-calendar"></i><span>Faltam ${diffDays}d (${formatDateBR(target)})</span></span>`;
             }
         }
 
@@ -1237,6 +1331,7 @@
             renderDashboard();
             renderProjects();
             renderMocs();
+            renderGenericTable('acoes_gerais');
             renderGenericTable('demandas_dia');
             renderGenericTable('acoes_semana');
             renderGenericTable('cpia');
@@ -1260,8 +1355,9 @@
             const mocOpen = appData.moc ? appData.moc.filter(m => calculateAutomaticStatus(m.schedule, m.status) !== 'Concluído').length : 0;
             document.getElementById('badge-moc').innerText = mocOpen;
 
+            document.getElementById('badge-lancar_acoes').innerText = countOpen(appData.acoes_gerais);
             document.getElementById('badge-demandas_dia').innerText = getVirtualDailyDemands().filter(i => calculateAutomaticStatus(i.prazo, i.status) !== 'Concluído').length;
-            document.getElementById('badge-acoes_semana').innerText = countOpen(appData.acoes_semana);
+            document.getElementById('badge-acoes_semana').innerText = getVirtualWeeklyDemands().filter(i => calculateAutomaticStatus(i.prazo, i.status) !== 'Concluído').length;
             document.getElementById('badge-cpia').innerText = countOpen(appData.cpia);
             document.getElementById('badge-analise_falha').innerText = countOpen(appData.analise_falha);
             document.getElementById('badge-documentacao').innerText = countOpen(appData.documentacao);
@@ -1290,8 +1386,7 @@
             let farol7 = [];
             let farol30 = [];
 
-            // Avalia apenas as listas brutas (sem a lista virtual de Demandas do Dia, para não duplicar valores)
-            const allModules = ['demandas_dia', 'acoes_semana', 'cpia', 'analise_falha', 'documentacao', 'melhorias'];
+            const allModules = ['acoes_gerais', 'cpia', 'analise_falha', 'documentacao', 'melhorias'];
             
             allModules.forEach(mod => {
                 const list = appData[mod];
@@ -1605,7 +1700,7 @@
             }
         }
 
-        // --- GESTÃO DE MOC (Management of Change) ---
+        // --- GESTÃO DE MOC ---
         function renderMocs() {
             const container = document.getElementById('mocContainer');
             if (!container) return;
@@ -1831,9 +1926,10 @@
             }
         }
 
-        // --- TABELAS GENÉRICAS (COM MAPEAMENTO DA ORIGEM) ---
+        // --- TABELAS GENÉRICAS ---
         function renderGenericTable(mod) {
             const tbody = document.getElementById({
+                'acoes_gerais': 'tableAcoesGerais',
                 'demandas_dia': 'tableDemandasDia',
                 'acoes_semana': 'tableAcoesSemana',
                 'cpia': 'tableCpia',
@@ -1844,13 +1940,13 @@
 
             if (!tbody) return;
             
-            if (!appData[mod]) appData[mod] = [];
-            
-            // Atrela a origem de cada item para evitar perdas ou erros de edição
             let items = [];
             if (mod === 'demandas_dia') {
                 items = getVirtualDailyDemands();
+            } else if (mod === 'acoes_semana') {
+                items = getVirtualWeeklyDemands();
             } else {
+                if (!appData[mod]) appData[mod] = [];
                 items = appData[mod].map((it, i) => ({ ...it, _originalMod: mod, _originalIdx: i }));
             }
             
@@ -1872,16 +1968,61 @@
             }
 
             if (items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500 italic">Nenhum registro encontrado.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500 italic">Nenhum registro encontrado para os filtros atuais.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = items.map((item) => {
                 const origMod = item._originalMod;
                 const origIdx = item._originalIdx;
-                item.status = calculateAutomaticStatus(item.prazo, item.status);
+                const currentAutoStatus = calculateAutomaticStatus(item.prazo, item.status);
+                const isDone = currentAutoStatus === 'Concluído';
 
-                // O layout da TR é definido pela tabela onde ela é renderizada (mod), e não de onde veio
+                // Visualização exclusiva (Visualizar, Filtrar e Baixar) para Demandas do Dia e Ações da Semana
+                if (mod === 'demandas_dia' || mod === 'acoes_semana') {
+                    return `
+                        <tr class="hover:bg-slate-50 transition ${isDone ? 'opacity-60 bg-slate-50/50' : ''}">
+                            <td class="p-3">
+                                ${getStatusBadge(item.prazo, item.status)}
+                                <div class="text-[10px] text-slate-500 font-bold mt-1 uppercase"><i class="fa-solid fa-folder-open mr-1 text-brand"></i>${getModuleDisplayName(origMod)}</div>
+                            </td>
+                            <td class="p-3">
+                                ${item.sistema ? `<span class="bg-brand-light text-brand font-bold px-2 py-0.5 rounded text-[10px] uppercase inline-block mb-1">${item.sistema}</span>` : ''}
+                                <span class="text-slate-800 block ${isDone ? 'line-through text-slate-500' : ''}">${item.descricao}</span>
+                            </td>
+                            <td class="p-3"><span class="bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium">${item.categoria || 'Geral'}</span></td>
+                            <td class="p-3">${renderAttachmentsCell(item.anexos)}</td>
+                            <td class="p-3 text-center">
+                                <button onclick="toggleItemDone('${origMod}', ${origIdx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-1 mx-auto ${isDone ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'}" title="${isDone ? 'Reabrir Ação' : 'Dar Baixa (Concluir)'}">
+                                    <i class="fa-solid ${isDone ? 'fa-rotate-left' : 'fa-check'}"></i>
+                                    <span>${isDone ? 'Reabrir' : 'Baixar'}</span>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }
+
+                // Tabela de Lançamento Geral
+                if (mod === 'acoes_gerais') {
+                    return `
+                        <tr class="hover:bg-slate-50 transition ${isDone ? 'opacity-60' : ''}">
+                            <td class="p-3 text-center"><input type="checkbox" class="row-select-${mod} rounded" value="${origIdx}" data-mod="${origMod}"></td>
+                            <td class="p-3">${getStatusBadge(item.prazo, item.status)}</td>
+                            <td class="p-3">
+                                <span class="bg-brand-light text-brand font-bold px-2 py-0.5 rounded text-[10px] uppercase inline-block mb-1">${item.sistema || 'GERAL'}</span>
+                                <span class="text-slate-800 block ${isDone ? 'line-through text-slate-500' : ''}">${item.descricao}</span>
+                            </td>
+                            <td class="p-3"><span class="bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium">${item.categoria || 'Geral'}</span></td>
+                            <td class="p-3">${renderAttachmentsCell(item.anexos)}</td>
+                            <td class="p-3 text-center space-x-2">
+                                <button onclick="toggleItemDone('${origMod}', ${origIdx})" class="p-1.5 bg-emerald-50 text-emerald-600 rounded hover:bg-emerald-100" title="Dar Baixa / Concluir"><i class="fa-solid fa-check"></i></button>
+                                <button onclick="openModalItem('${origMod}', ${origIdx})" class="p-1.5 bg-slate-100 text-slate-600 rounded hover:bg-slate-200" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteItem('${origMod}', ${origIdx})" class="p-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                }
+
                 if (mod === 'melhorias') {
                     let diasCorridos = '-';
                     if (item.dataSolicitacao) {
@@ -1924,7 +2065,10 @@
                             <td class="p-3 text-center"><input type="checkbox" class="row-select-${mod} rounded" value="${origIdx}" data-mod="${origMod}"></td>
                             <td class="p-3 font-bold text-slate-800">${item.idCpia || '-'}</td>
                             <td class="p-3">${getStatusBadge(item.prazo, item.status)}</td>
-                            <td class="p-3 text-slate-800">${item.descricao}</td>
+                            <td class="p-3">
+                                ${item.sistema ? `<span class="bg-brand-light text-brand font-bold px-2 py-0.5 rounded text-[10px] uppercase inline-block mb-1">${item.sistema}</span>` : ''}
+                                <span class="text-slate-800 block">${item.descricao}</span>
+                            </td>
                             <td class="p-3">${renderAttachmentsCell(item.anexos)}</td>
                             <td class="p-3 text-center space-x-2">
                                 <button onclick="toggleItemDone('${origMod}', ${origIdx})" class="p-1.5 bg-emerald-50 text-emerald-600 rounded hover:bg-emerald-100"><i class="fa-solid fa-check"></i></button>
@@ -1941,7 +2085,10 @@
                             <td class="p-3 text-center"><input type="checkbox" class="row-select-${mod} rounded" value="${origIdx}" data-mod="${origMod}"></td>
                             <td class="p-3 font-bold text-slate-800">AF-${item.refAf || '-'}</td>
                             <td class="p-3">${getStatusBadge(item.prazo, item.status)}</td>
-                            <td class="p-3 text-slate-800">${item.descricao}</td>
+                            <td class="p-3">
+                                ${item.sistema ? `<span class="bg-brand-light text-brand font-bold px-2 py-0.5 rounded text-[10px] uppercase inline-block mb-1">${item.sistema}</span>` : ''}
+                                <span class="text-slate-800 block">${item.descricao}</span>
+                            </td>
                             <td class="p-3">${renderAttachmentsCell(item.anexos)}</td>
                             <td class="p-3 text-center space-x-2">
                                 <button onclick="toggleItemDone('${origMod}', ${origIdx})" class="p-1.5 bg-emerald-50 text-emerald-600 rounded hover:bg-emerald-100"><i class="fa-solid fa-check"></i></button>
@@ -1962,6 +2109,7 @@
                             </td>
                             <td class="p-3">${getStatusBadge(item.prazo, item.status)}</td>
                             <td class="p-3">
+                                ${item.sistema ? `<span class="bg-brand-light text-brand font-bold px-2 py-0.5 rounded text-[10px] uppercase inline-block mb-1">${item.sistema}</span>` : ''}
                                 <span class="text-slate-800 block">${item.descricao}</span>
                                 <span class="text-[11px] text-slate-500">Origem: ${item.origem || '-'}</span>
                             </td>
@@ -1974,24 +2122,6 @@
                         </tr>
                     `;
                 }
-
-                return `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="p-3 text-center"><input type="checkbox" class="row-select-${mod} rounded" value="${origIdx}" data-mod="${origMod}"></td>
-                        <td class="p-3">
-                            ${getStatusBadge(item.prazo, item.status)}
-                            ${origMod !== 'demandas_dia' && mod === 'demandas_dia' ? `<div class="text-[10px] text-brand font-bold mt-1 uppercase">Origem: ${origMod.replace('_', ' ')}</div>` : ''}
-                        </td>
-                        <td class="p-3 text-slate-800">${item.descricao}</td>
-                        <td class="p-3"><span class="bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium">${item.categoria || 'Geral'}</span></td>
-                        <td class="p-3">${renderAttachmentsCell(item.anexos)}</td>
-                        <td class="p-3 text-center space-x-2">
-                            <button onclick="toggleItemDone('${origMod}', ${origIdx})" class="p-1.5 bg-emerald-50 text-emerald-600 rounded hover:bg-emerald-100"><i class="fa-solid fa-check"></i></button>
-                            <button onclick="openModalItem('${origMod}', ${origIdx})" class="p-1.5 bg-slate-100 text-slate-600 rounded hover:bg-slate-200"><i class="fa-solid fa-pen"></i></button>
-                            <button onclick="deleteItem('${origMod}', ${origIdx})" class="p-1.5 bg-red-50 text-red-600 rounded hover:bg-red-100"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `;
             }).join('');
         }
 
@@ -2016,7 +2146,6 @@
                     toDelete[m].push(id);
                 });
                 
-                // Exclusão segura de trás pra frente
                 for(let m in toDelete) {
                     toDelete[m].sort((a,b) => b - a).forEach(id => {
                         appData[m].splice(id, 1);
@@ -2053,27 +2182,51 @@
             const extra = document.getElementById('extraFields');
             extra.innerHTML = '';
 
-            if (mod === 'demandas_dia' || mod === 'acoes_semana') {
+            if (mod === 'acoes_gerais') {
                 extra.innerHTML = `
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Categoria da Ação</label>
-                        <select id="extraCat" required class="w-full p-2 border border-slate-300 rounded-lg">
-                            ${CATEGORIES_LIST.map(cat => `<option value="${cat}">${cat}</option>`).join('')}
-                        </select>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Sistema Produtivo</label>
+                            <select id="extraSistema" required class="w-full p-2 border border-slate-300 rounded-lg">
+                                ${ACTION_SYSTEMS.map(s => `<option value="${s}">${s}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Categoria da Ação</label>
+                            <select id="extraCat" required class="w-full p-2 border border-slate-300 rounded-lg">
+                                ${CATEGORIES_LIST.map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+                            </select>
+                        </div>
                     </div>
                 `;
             } else if (mod === 'cpia') {
                 extra.innerHTML = `
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">ID da Ação CPIA</label>
-                        <input type="text" id="extraIdCpia" required class="w-full p-2 border border-slate-300 rounded-lg">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">ID da Ação CPIA</label>
+                            <input type="text" id="extraIdCpia" required class="w-full p-2 border border-slate-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Sistema Produtivo</label>
+                            <select id="extraSistema" class="w-full p-2 border border-slate-300 rounded-lg">
+                                ${ACTION_SYSTEMS.map(s => `<option value="${s}">${s}</option>`).join('')}
+                            </select>
+                        </div>
                     </div>
                 `;
             } else if (mod === 'analise_falha') {
                 extra.innerHTML = `
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Referência da AF (Ex: 042)</label>
-                        <input type="text" id="extraRefAf" required class="w-full p-2 border border-slate-300 rounded-lg">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Referência da AF (Ex: 042)</label>
+                            <input type="text" id="extraRefAf" required class="w-full p-2 border border-slate-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Sistema Produtivo</label>
+                            <select id="extraSistema" class="w-full p-2 border border-slate-300 rounded-lg">
+                                ${ACTION_SYSTEMS.map(s => `<option value="${s}">${s}</option>`).join('')}
+                            </select>
+                        </div>
                     </div>
                 `;
             } else if (mod === 'documentacao') {
@@ -2091,9 +2244,17 @@
                             <input type="text" id="extraTipoDoc" placeholder="POP, Manual, Fluxograma..." required class="w-full p-2 border border-slate-300 rounded-lg">
                         </div>
                     </div>
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Origem da Demanda</label>
-                        <input type="text" id="extraOrigem" required class="w-full p-2 border border-slate-300 rounded-lg">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Sistema Produtivo</label>
+                            <select id="extraSistema" class="w-full p-2 border border-slate-300 rounded-lg">
+                                ${ACTION_SYSTEMS.map(s => `<option value="${s}">${s}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Origem da Demanda</label>
+                            <input type="text" id="extraOrigem" required class="w-full p-2 border border-slate-300 rounded-lg">
+                        </div>
                     </div>
                 `;
             } else if (mod === 'melhorias') {
@@ -2139,16 +2300,20 @@
                 currentAttachments = item.anexos ? [...item.anexos] : [];
                 renderAttachmentPreviews();
 
-                if (mod === 'demandas_dia' || mod === 'acoes_semana') {
+                if (mod === 'acoes_gerais') {
+                    document.getElementById('extraSistema').value = item.sistema || ACTION_SYSTEMS[0];
                     document.getElementById('extraCat').value = item.categoria || CATEGORIES_LIST[0];
                 } else if (mod === 'cpia') {
                     document.getElementById('extraIdCpia').value = item.idCpia || '';
+                    if (document.getElementById('extraSistema')) document.getElementById('extraSistema').value = item.sistema || ACTION_SYSTEMS[0];
                 } else if (mod === 'analise_falha') {
                     document.getElementById('extraRefAf').value = item.refAf || '';
+                    if (document.getElementById('extraSistema')) document.getElementById('extraSistema').value = item.sistema || ACTION_SYSTEMS[0];
                 } else if (mod === 'documentacao') {
                     document.getElementById('extraTipoAcao').value = item.tipoAcao || 'Criação';
                     document.getElementById('extraTipoDoc').value = item.tipoDoc || '';
                     document.getElementById('extraOrigem').value = item.origem || '';
+                    if (document.getElementById('extraSistema')) document.getElementById('extraSistema').value = item.sistema || ACTION_SYSTEMS[0];
                 } else if (mod === 'melhorias') {
                     document.getElementById('extraSistema').value = item.sistema || PRODUCTION_SYSTEMS[0];
                     document.getElementById('extraSolicitante').value = item.solicitante || '';
@@ -2167,7 +2332,7 @@
                 if (mod === 'melhorias') {
                     document.getElementById('extraDataSol').value = todayISO;
                 }
-                document.getElementById('modalTitle').innerText = 'Cadastrar Novo Item';
+                document.getElementById('modalTitle').innerText = mod === 'acoes_gerais' ? 'Lançar Nova Ação' : 'Cadastrar Novo Item';
             }
         }
 
@@ -2190,16 +2355,20 @@
                 anexos: currentAttachments
             };
 
-            if (mod === 'demandas_dia' || mod === 'acoes_semana') {
+            if (mod === 'acoes_gerais') {
+                item.sistema = document.getElementById('extraSistema').value;
                 item.categoria = document.getElementById('extraCat').value;
             } else if (mod === 'cpia') {
                 item.idCpia = document.getElementById('extraIdCpia').value;
+                item.sistema = document.getElementById('extraSistema').value;
             } else if (mod === 'analise_falha') {
                 item.refAf = document.getElementById('extraRefAf').value;
+                item.sistema = document.getElementById('extraSistema').value;
             } else if (mod === 'documentacao') {
                 item.tipoAcao = document.getElementById('extraTipoAcao').value;
                 item.tipoDoc = document.getElementById('extraTipoDoc').value;
                 item.origem = document.getElementById('extraOrigem').value;
+                item.sistema = document.getElementById('extraSistema').value;
             } else if (mod === 'melhorias') {
                 item.sistema = document.getElementById('extraSistema').value;
                 item.solicitante = document.getElementById('extraSolicitante').value;
@@ -2578,6 +2747,7 @@
                 fileReader.onload = function(e) {
                     try {
                         appData = JSON.parse(e.target.result);
+                        migrateLegacyActions();
                         refreshAllViews();
                         alert('Backup restaurado com sucesso!');
                     } catch (err) {
@@ -2641,6 +2811,7 @@
 
                 if (data && data.data) {
                     appData = data.data;
+                    if (!appData.acoes_gerais) appData.acoes_gerais = [];
                     if (!appData.anotacoes) appData.anotacoes = [];
                     if (!appData.moc) appData.moc = [];
                 } else {
@@ -2657,6 +2828,7 @@
             if (saved) {
                 try {
                     appData = JSON.parse(saved);
+                    if (!appData.acoes_gerais) appData.acoes_gerais = [];
                     if (!appData.anotacoes) appData.anotacoes = [];
                     if (!appData.moc) appData.moc = [];
                 } catch (e) {
@@ -2667,3 +2839,4 @@
     </script>
 </body>
 </html>
+
